@@ -92,6 +92,13 @@ const SUPPORTED = {
     styles: 'mo', pillStyles: 'Vh', statusDot: 'ra',
     alwaysShow: [',Fe=m!==void 0&&(ge?!0:Ue.size>0),', ',Fe=m!==void 0,'],
   },
+  '2.1.336': {
+    hash: 'ae1e48a58cf5a01e66e814832b0909df65ba8eaecd298a353ab521f787420010',
+    component: 'ZQe', pill: 'rrn', session: 'e', open: 't', hook: 'we',
+    create: 'd', container: 'g', count: 'Jk', waiting: 'mb', dot: 'LEe',
+    styles: 'yo', pillStyles: 'Zg', statusDot: 'Ca',
+    alwaysShow: [',ut=m!==void 0&&(Ve?!0:de.size>0),', ',ut=m!==void 0,'],
+  },
 };
 
 export const digest = (content) => createHash('sha256').update(content).digest('hex');
