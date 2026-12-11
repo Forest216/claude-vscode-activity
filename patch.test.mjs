@@ -142,7 +142,7 @@ for (const [version, name, pill] of [
   ['2.1.312', 'Dy0', 'Nv5'], ['2.1.314', 'NMt', 'SNn'], ['2.1.317', 'GMt', 'GNn'],
   ['2.1.318', 'XMt', 'QNn'], ['2.1.319', 'kPt', 'jMn'], ['2.1.322', 'BPt', 'dPn'],
   ['2.1.325', 'JOt', 'lFn'], ['2.1.326', 'kFt', 'iBn'], ['2.1.329', 'FFt', 'QFn'],
-  ['2.1.331', 'Ope', 'wze'],
+  ['2.1.331', 'Ope', 'wze'], ['2.1.332', 'Xae', 'D3e'], ['2.1.335', 'vGe', 'KXt'],
 ]) {
   test(`${version}: patch parses and preserves the task-map click handler`, (t) => {
     const original = installedOriginal(version);
@@ -181,6 +181,14 @@ for (const [version, name, pill] of [
       assert.ok(patched.includes(',He=d!==void 0,') && !patched.includes(',He=d!==void 0&&Re.size>0,'),
         'pill shown without subagents');
     }
+    if (version === '2.1.332') {
+      assert.ok(patched.includes(',Se=p!==void 0,') && !patched.includes(',Se=p!==void 0&&q.size>0,'),
+        'pill shown without subagents');
+    }
+    if (version === '2.1.335') {
+      assert.ok(patched.includes(',Fe=m!==void 0,') && !patched.includes(',Fe=m!==void 0&&(ge?!0:Ue.size>0),'),
+        'pill shown without subagents');
+    }
     const syntax = spawnSync(process.execPath, ['--input-type=module', '--check'], {
       input: patched, encoding: 'utf8',
     });
@@ -193,10 +201,12 @@ for (const [version, name, pill] of [
     const dot = () => 'idle';
     const render = new Function(
       'claudeLocalActivitySummary', 'f0', 'Dt', 'Nt', 'Rt', 'F', 'm', 'ol', 'j$', 'Z$', 'X$', 'oj', 'aj', 'jR', 'f8', 'm8', 'y8', 'x8', 'fc1', 'sVe', 'mVe', 'vVe', 'BVe', 'XVe',
-      'It', 'hj', 'C8', 'v$e', 'Ct', '_j', 'kE', 'O$e', 'Ee', 'u', 'Tk', 'Eh', 'wK', '_t', 'Lj', 'SE', 'P$e', pill,
+      'It', 'hj', 'C8', 'v$e', 'Ct', '_j', 'kE', 'O$e', 'Ee', 'u', 'Tk', 'Eh', 'wK', '_t', 'Lj', 'SE', 'P$e',
+      've', 'Uy', 'wm', 'FH', 'he', 'd', 'l1', 'lw', 'tye', pill,
       `${componentSource(patched, name)};return ${name};`,
     )(summarize, noOp, noOp, noOp, noOp, create, create, count, count, count, count, count, count, waiting, waiting, waiting, waiting, waiting, dot, dot, dot, dot, dot, dot,
-      noOp, count, waiting, dot, noOp, count, waiting, dot, noOp, create, count, waiting, dot, noOp, count, waiting, dot, 'pill');
+      noOp, count, waiting, dot, noOp, count, waiting, dot, noOp, create, count, waiting, dot, noOp, count, waiting, dot,
+      noOp, count, waiting, dot, noOp, create, count, waiting, dot, 'pill');
     const onOpen = () => 'map opened';
     const rendered = render({ session: session({ visiblyBusy: signal(true) }), onOpen });
     assert.equal(rendered.props.activity.label, 'Main working · Subagents 0 · Background 0');
@@ -206,10 +216,10 @@ for (const [version, name, pill] of [
 
     const renderPill = new Function(
       'R', 'k', 'F', 'm', 'r7', 'Zs', 'ea', 'Qs', 'oa', 'ta', 'Ym', 'tU', 'oU', 'rU', 'uU', 'pU', 'W91', 'tle', 'qY', 'df', 'ff', 'hf', 'gf', 'bf',
-      'na', 'CU', 'vf', 'LU', 'h', 'u', 'Hn', 'qb', 'gs', 'ia', 'NU', '_f',
+      'na', 'CU', 'vf', 'LU', 'h', 'u', 'Hn', 'qb', 'gs', 'ia', 'NU', '_f', 'g', 'Sn', 'xw', 'Ai', 'd', 'mo', 'Vh', 'ra',
       `${componentSource(patched, pill)};return ${pill};`,
     )(create, create, create, create, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, {}, noOp, noOp, noOp, noOp, noOp, noOp, noOp, noOp,
-      {}, {}, noOp, {}, create, create, {}, {}, noOp, {}, {}, noOp);
+      {}, {}, noOp, {}, create, create, {}, {}, noOp, {}, {}, noOp, create, {}, {}, noOp, create, {}, {}, noOp);
     const button = renderPill(rendered.props);
     assert.equal(button.type, 'button');
     assert.equal(button.props.onClick, onOpen);
@@ -241,7 +251,7 @@ test('unknown version is refused without modification', () => {
   assert.throws(() => patchBundle('unchanged', '9.9.9'), /Unsupported/);
 });
 
-for (const version of ['2.1.314', '2.1.318', '2.1.319', '2.1.322', '2.1.325', '2.1.326', '2.1.329', '2.1.331']) {
+for (const version of ['2.1.314', '2.1.318', '2.1.319', '2.1.322', '2.1.325', '2.1.326', '2.1.329', '2.1.331', '2.1.332', '2.1.335']) {
   test(`${version}: apply, repeat apply, guarded restore, and exact restore`, (t) => {
     const original = installedOriginal(version);
     if (original === null) {

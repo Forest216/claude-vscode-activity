@@ -78,6 +78,20 @@ const SUPPORTED = {
     styles: 'Hn', pillStyles: 'qb', statusDot: 'gs',
     alwaysShow: [',He=d!==void 0&&Re.size>0,', ',He=d!==void 0,'],
   },
+  '2.1.332': {
+    hash: '1f9884c4943be26ff4c3ca16b6d46db6879df5d203111a8bf07fc64f51df9420',
+    component: 'Xae', pill: 'D3e', session: 'e', open: 't', hook: 've',
+    create: 'u', container: 'g', count: 'Uy', waiting: 'wm', dot: 'FH',
+    styles: 'Sn', pillStyles: 'xw', statusDot: 'Ai',
+    alwaysShow: [',Se=p!==void 0&&q.size>0,', ',Se=p!==void 0,'],
+  },
+  '2.1.335': {
+    hash: '1f3a4d32e62f74da9a5705cb4a27cc35d914a38c1c0fe6a586192281bdf12f7f',
+    component: 'vGe', pill: 'KXt', session: 'e', open: 't', hook: 'he',
+    create: 'd', container: 'g', count: 'l1', waiting: 'lw', dot: 'tye',
+    styles: 'mo', pillStyles: 'Vh', statusDot: 'ra',
+    alwaysShow: [',Fe=m!==void 0&&(ge?!0:Ue.size>0),', ',Fe=m!==void 0,'],
+  },
 };
 
 export const digest = (content) => createHash('sha256').update(content).digest('hex');
