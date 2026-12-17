@@ -106,6 +106,13 @@ const SUPPORTED = {
     styles: 'jo', pillStyles: 'Ab', statusDot: 'Wa',
     alwaysShow: [',Ue=k!==void 0&&(at||(Q?!0:qe.size>0)),', ',Ue=k!==void 0,'],
   },
+  '2.1.341': {
+    hash: 'e5d4e254af7e1408619782b0de37ea1904123bd8a52485b3338abd70ec7fe78e',
+    component: 'qct', pill: 'kkn', session: 'e', open: 't', hook: 'Ce',
+    create: 'd', container: 'w', count: 'gL', waiting: 'qv', dot: 'IOe',
+    styles: 'Uo', pillStyles: 'Ib', statusDot: 'La',
+    alwaysShow: [',ve=k!==void 0&&(mt||Oe!==void 0||be.size>0),', ',ve=k!==void 0,'],
+  },
 };
 
 export const digest = (content) => createHash('sha256').update(content).digest('hex');
